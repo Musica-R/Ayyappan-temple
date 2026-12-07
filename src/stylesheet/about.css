@@ -1227,3 +1227,742 @@
         grid-template-columns: 1fr
     }
 }
+/* =========================================================
+   Heritage / vision sections (with photos)
+   ========================================================= */
+.ab-join {
+    --ab-serif: 'Playfair Display', 'Noto Serif Malayalam', 'Noto Serif Tamil', Georgia, serif;
+    font-size: .875rem
+}
+
+/* ---------- 1. heritage: wide hero photo + zig-zag chapters ---------- */
+.ab-her-hero {
+    position: relative;
+    height: 300px;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 2px solid var(--gold);
+    box-shadow: 0 16px 34px rgba(58, 10, 34, .22);
+    background: var(--maroon-d)
+}
+
+.ab-her-hero>img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover
+}
+
+.ab-her-hero-cap {
+    position: absolute;
+    inset: auto 0 0 0;
+    padding: 46px 28px 22px;
+    text-align: center;
+    background: linear-gradient(180deg, transparent, rgba(58, 10, 34, .92))
+}
+
+.ab-her-hero-cap>span {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--gold-l);
+    font-size: 1.2rem
+}
+
+.ab-her-hero-cap p {
+    max-width: 720px;
+    margin: 0 auto;
+    font-family: var(--ab-serif);
+    font-size: clamp(.9rem, 1.8vw, 1.08rem);
+    font-style: italic;
+    line-height: 1.7;
+    color: #fff
+}
+
+.ab-chapters {
+    position: relative;
+    display: grid;
+    gap: 34px;
+    margin-top: 40px
+}
+
+/* gold spine down the middle */
+.ab-chapters::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 2px;
+    transform: translateX(-50%);
+    background: repeating-linear-gradient(180deg, var(--gold) 0 7px, transparent 7px 14px);
+    opacity: .6
+}
+
+.ab-chap {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 56px;
+    align-items: center
+}
+
+.ab-chap>* {
+    min-width: 0
+}
+
+.ab-chap.flip .ab-chap-img {
+    order: 2
+}
+
+.ab-chap-img {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    border-radius: 120px 18px 18px 18px;
+    overflow: hidden;
+    border: 2px solid var(--gold);
+    box-shadow: 0 12px 26px rgba(91, 18, 54, .18);
+    background: var(--maroon-d)
+}
+
+.ab-chap.flip .ab-chap-img {
+    border-radius: 18px 120px 18px 18px
+}
+
+.ab-chap-img img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .6s
+}
+
+.ab-chap:hover .ab-chap-img img {
+    transform: scale(1.06)
+}
+
+.ab-chap-no {
+    position: absolute;
+    right: 14px;
+    bottom: 12px;
+    display: grid;
+    place-items: center;
+    min-width: 40px;
+    height: 40px;
+    padding: 0 8px;
+    border-radius: 999px;
+    background: var(--maroon);
+    color: var(--gold-l);
+    border: 1px solid var(--gold);
+    font-family: var(--ab-serif);
+    font-weight: 700
+}
+
+/* round node where the spine meets each chapter */
+.ab-chap::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 14px;
+    height: 14px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: var(--gold);
+    border: 3px solid var(--cream-2);
+    box-shadow: 0 0 0 2px var(--gold)
+}
+
+.ab-chap-txt .ab-card-ic {
+    margin-bottom: 10px
+}
+
+.ab-chap-txt h3 {
+    margin: 0 0 8px;
+    font-family: var(--ab-serif);
+    font-size: 1.15rem;
+    color: var(--maroon)
+}
+
+.ab-chap-txt p {
+    margin: 0;
+    font-size: .86rem;
+    line-height: 1.8
+}
+
+/* ---------- 2. idol vision: photo banner with arched pillars ---------- */
+.ab-vision {
+    position: relative;
+    max-width: 860px;
+    margin: 0 auto 26px;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 2px solid var(--gold);
+    box-shadow: 0 14px 30px rgba(58, 10, 34, .25);
+    background: var(--maroon-d);
+    text-align: center
+}
+
+.ab-vision-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: .45
+}
+
+.ab-vision::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(180deg, rgba(58, 10, 34, .78), rgba(58, 10, 34, .92))
+}
+
+.ab-vision-in {
+    position: relative;
+    z-index: 2;
+    padding: 30px 26px
+}
+
+.ab-vision-eyebrow {
+    display: inline-block;
+    margin-bottom: 12px;
+    padding: 3px 14px;
+    border-radius: 20px;
+    background: var(--gold);
+    color: var(--maroon-d);
+    font-size: .72rem;
+    font-weight: 600
+}
+
+.ab-vision-in>p {
+    margin: 0 0 4px;
+    font-family: var(--ab-serif);
+    font-size: clamp(.9rem, 1.8vw, 1.05rem);
+    line-height: 1.6;
+    color: #fff
+}
+
+.ab-vision-pills {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    max-width: 560px;
+    margin: 20px auto
+}
+
+/* arch-shaped pillars */
+.ab-vision-pills span {
+    padding: 22px 8px 14px;
+    border: 1px solid var(--gold-l);
+    border-radius: 70px 70px 12px 12px;
+    background: rgba(255, 255, 255, .08);
+    backdrop-filter: blur(3px)
+}
+
+.ab-vision-pills small {
+    display: block;
+    font-size: .7rem;
+    color: #e0c8b8
+}
+
+.ab-vision-pills strong {
+    display: block;
+    font-family: var(--ab-serif);
+    font-size: .95rem;
+    color: var(--gold-l)
+}
+
+.ab-vision em {
+    font-size: .88rem;
+    color: var(--gold-l)
+}
+
+/* ---------- 3. nature: tilted photo collage + text ---------- */
+.ab-nat {
+    display: grid;
+    grid-template-columns: 1fr 1.05fr;
+    gap: 48px;
+    align-items: center
+}
+
+.ab-nat>* {
+    min-width: 0
+}
+
+.ab-collage {
+    position: relative;
+    height: 400px
+}
+
+.ab-col {
+    position: absolute;
+    margin: 0;
+    padding: 7px;
+    background: #fff;
+    border: 1px solid rgba(201, 153, 63, .6);
+    border-radius: 10px;
+    box-shadow: 0 12px 26px rgba(58, 10, 34, .22);
+    transition: transform .4s
+}
+
+.ab-col img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 6px;
+    background: var(--maroon-d)
+}
+
+.ab-col1 {
+    top: 0;
+    left: 0;
+    width: 68%;
+    height: 66%;
+    transform: rotate(-3deg)
+}
+
+.ab-col2 {
+    right: 0;
+    top: 22%;
+    width: 46%;
+    height: 40%;
+    transform: rotate(4deg);
+    z-index: 2
+}
+
+.ab-col3 {
+    left: 14%;
+    bottom: 0;
+    width: 52%;
+    height: 40%;
+    transform: rotate(-1.5deg);
+    z-index: 3
+}
+
+.ab-collage:hover .ab-col1 {
+    transform: rotate(-5deg) translate(-4px, -4px)
+}
+
+.ab-collage:hover .ab-col2 {
+    transform: rotate(6deg) translate(4px, 0)
+}
+
+.ab-collage:hover .ab-col3 {
+    transform: rotate(-3deg) translateY(4px)
+}
+
+.ab-col-seal {
+    position: absolute;
+    right: 8%;
+    bottom: 6%;
+    z-index: 4;
+    display: grid;
+    place-items: center;
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background: var(--maroon);
+    color: var(--gold-l);
+    border: 2px solid var(--gold);
+    font-size: 1.3rem;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, .3)
+}
+
+.ab-trees {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 4px 0 14px
+}
+
+.ab-trees span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 16px;
+    border-radius: 999px;
+    background: rgba(201, 153, 63, .16);
+    color: var(--maroon);
+    font-weight: 600;
+    font-size: .8rem
+}
+
+.ab-trees svg {
+    color: #4f7a3a
+}
+
+.ab-nat-call {
+    display: block;
+    padding-left: 14px;
+    border-left: 3px solid var(--gold);
+    font-family: var(--ab-serif);
+    font-size: .98rem;
+    line-height: 1.5;
+    color: var(--maroon)
+}
+
+/* ---------- 4. greater dream: arch photo between two columns ---------- */
+.ab-dream {
+    display: grid;
+    grid-template-columns: 1fr minmax(220px, 300px) 1fr;
+    gap: 26px;
+    align-items: center
+}
+
+.ab-dream>* {
+    min-width: 0
+}
+
+.ab-dream-col {
+    display: grid;
+    gap: 14px
+}
+
+.ab-arch {
+    position: relative;
+    aspect-ratio: 3 / 4;
+    border-radius: 999px 999px 18px 18px;
+    overflow: hidden;
+    border: 3px solid var(--gold);
+    box-shadow: 0 0 0 7px rgba(201, 153, 63, .16), 0 16px 34px rgba(58, 10, 34, .25);
+    background: var(--maroon-d)
+}
+
+.ab-arch img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover
+}
+
+.ab-arch::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 55%, rgba(58, 10, 34, .55))
+}
+
+.ab-arch-om {
+    position: absolute;
+    left: 50%;
+    bottom: 16px;
+    z-index: 2;
+    transform: translateX(-50%);
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: var(--maroon);
+    color: var(--gold-l);
+    border: 1px solid var(--gold);
+    font-size: 1.1rem
+}
+
+.ab-dream-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 14px 16px;
+    background: #fff;
+    border: 1px solid rgba(201, 153, 63, .35);
+    border-radius: 14px;
+    transition: transform .3s, box-shadow .3s, border-color .3s
+}
+
+.ab-dream-item:hover {
+    transform: translateY(-3px);
+    border-color: var(--gold);
+    box-shadow: 0 12px 26px rgba(91, 18, 54, .12)
+}
+
+.ab-dream-item h3 {
+    margin: 0 0 3px;
+    font-size: .92rem;
+    color: var(--maroon)
+}
+
+.ab-dream-item p {
+    margin: 0;
+    font-size: .8rem;
+    line-height: 1.55;
+    color: var(--muted)
+}
+
+.ab-dream-note {
+    padding: 14px 16px;
+    border-radius: 14px;
+    background: var(--maroon-d);
+    border: 1px solid var(--gold)
+}
+
+.ab-dream-note strong {
+    font-size: .82rem;
+    line-height: 1.6;
+    color: var(--gold-l)
+}
+
+.ab-dream-close {
+    max-width: 720px;
+    margin: 30px auto 0;
+    text-align: center
+}
+
+.ab-dream-close p {
+    margin: 0 0 4px;
+    font-family: var(--ab-serif);
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--maroon)
+}
+
+/* ---------- 5. invitation: elephant photo band ---------- */
+.ab-join {
+    position: relative;
+    padding: 64px 0;
+    text-align: center;
+    overflow: hidden;
+    background: var(--maroon-d);
+    border-top: 2px solid var(--gold)
+}
+
+.ab-join-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover
+}
+
+.ab-join-shade {
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle at 50% 0%, rgba(224, 180, 90, .25), transparent 55%),
+        linear-gradient(180deg, rgba(58, 10, 34, .82), rgba(58, 10, 34, .93))
+}
+
+.ab-join .container {
+    position: relative;
+    z-index: 1
+}
+
+.ab-join-in {
+    max-width: 720px;
+    margin: 0 auto
+}
+
+.ab-join-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 14px;
+    border: 1px solid rgba(224, 180, 90, .6);
+    border-radius: 999px;
+    color: var(--gold-l);
+    font-size: .76rem
+}
+
+.ab-join h2 {
+    margin: 12px 0 2px;
+    font-family: var(--ab-serif);
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    color: var(--gold-l)
+}
+
+.ab-join-sub {
+    margin: 0 0 14px;
+    font-size: .85rem;
+    color: #e0c8b8
+}
+
+.ab-join-date {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 20px;
+    border: 1px solid rgba(224, 180, 90, .55);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, .08);
+    color: var(--gold-l);
+    text-align: left
+}
+
+.ab-join-date>svg {
+    font-size: 1.2rem
+}
+
+.ab-join-date small {
+    display: block;
+    font-size: .64rem;
+    letter-spacing: .08em;
+    text-transform: uppercase
+}
+
+.ab-join-date strong {
+    color: #fff;
+    font-size: 1.05rem
+}
+
+.ab-join-text {
+    margin: 16px 0 10px;
+    font-size: .9rem;
+    line-height: 1.7;
+    color: #fdf6ea
+}
+
+.ab-join-motto {
+    margin: 0 0 2px;
+    font-family: var(--ab-serif);
+    font-size: 1rem;
+    color: var(--gold-l)
+}
+
+.ab-join-pray {
+    margin: 0 0 18px;
+    font-size: .88rem;
+    color: #fdf6ea
+}
+
+.ab-join-btns {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px
+}
+
+.ab-join-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 9px 18px;
+    border: 1.5px solid var(--gold-l);
+    border-radius: 999px;
+    color: var(--gold-l);
+    font-size: .82rem;
+    font-weight: 600;
+    transition: .3s
+}
+
+.ab-join-ghost:hover {
+    background: var(--gold-l);
+    color: var(--maroon-d)
+}
+
+.ab-join-maha {
+    margin: 20px 0 6px;
+    font-size: .82rem;
+    color: #e0c8b8
+}
+
+.ab-join-saranam {
+    display: block;
+    font-family: var(--ab-serif);
+    font-size: 1.05rem;
+    color: var(--gold-l)
+}
+
+.ab-credit {
+    display: block;
+    margin-top: 18px;
+    font-size: .64rem;
+    opacity: .55;
+    color: #fdf6ea
+}
+
+/* ---------- responsive ---------- */
+@media (max-width:1024px) {
+    .ab-nat {
+        gap: 28px
+    }
+
+    .ab-dream {
+        grid-template-columns: 1fr minmax(180px, 240px) 1fr;
+        gap: 18px
+    }
+}
+
+@media (max-width:860px) {
+    .ab-chapters::before,
+    .ab-chap::after {
+        display: none
+    }
+
+    .ab-chap,
+    .ab-chap.flip {
+        grid-template-columns: 1fr;
+        gap: 16px
+    }
+
+    .ab-chap.flip .ab-chap-img {
+        order: 0
+    }
+
+    .ab-chap-img,
+    .ab-chap.flip .ab-chap-img {
+        border-radius: 80px 16px 16px 16px
+    }
+
+    .ab-nat {
+        grid-template-columns: 1fr
+    }
+
+    .ab-collage {
+        max-width: 520px;
+        width: 100%;
+        margin: 0 auto
+    }
+
+    .ab-dream {
+        grid-template-columns: 1fr;
+        gap: 14px
+    }
+
+    .ab-arch {
+        order: -1;
+        width: min(260px, 70%);
+        margin: 0 auto 10px
+    }
+}
+
+@media (max-width:640px) {
+    .ab-vision-pills {
+        grid-template-columns: 1fr
+    }
+
+    .ab-vision-pills span {
+        border-radius: 40px 40px 12px 12px;
+        padding: 14px 8px
+    }
+}
+
+@media (max-width:520px) {
+    .ab-her-hero {
+        height: 250px
+    }
+
+    .ab-her-hero-cap {
+        padding: 36px 16px 16px
+    }
+
+    .ab-collage {
+        height: 320px
+    }
+
+    .ab-vision-in {
+        padding: 22px 14px
+    }
+
+    .ab-join {
+        padding: 44px 0
+    }
+
+    .ab-join-btns a {
+        width: 100%
+    }
+}

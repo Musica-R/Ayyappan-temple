@@ -159,3 +159,224 @@
         font-size: .8rem
     }
 }
+
+/* ---------- Committee + donation details ---------- */
+.c-sup-head {
+    text-align: center;
+    margin-bottom: 26px
+}
+
+.c-sup-eyebrow {
+    display: inline-block;
+    padding: 4px 14px;
+    border-radius: 20px;
+    background: rgba(201, 153, 63, .18);
+    color: var(--maroon);
+    font-size: .78rem;
+    font-weight: 600
+}
+
+.c-sup-head h2 {
+    margin: 10px 0 4px;
+    font-size: clamp(1.4rem, 2.6vw, 1.9rem);
+    color: var(--maroon)
+}
+
+.c-sup-head p {
+    margin: 0;
+    font-size: .88rem
+}
+
+.c-sup-sub {
+    margin: 0 0 14px;
+    text-align: center;
+    color: var(--maroon)
+}
+
+.c-com {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 28px
+}
+
+.c-member {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    padding: 20px 16px;
+    text-align: center;
+    background: #fff;
+    border: 1px solid rgba(201, 153, 63, .5);
+    border-radius: 14px;
+    transition: border-color .25s ease, box-shadow .25s ease
+}
+
+.c-member:hover {
+    border-color: var(--gold);
+    box-shadow: 0 8px 22px rgba(91, 18, 54, .08)
+}
+
+.c-member-ic {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin-bottom: 6px;
+    border-radius: 50%;
+    background: var(--maroon);
+    color: var(--gold-l)
+}
+
+.c-member small {
+    font-size: .7rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--gold)
+}
+
+.c-member strong {
+    color: var(--maroon);
+    font-size: 1rem
+}
+
+.c-member em {
+    font-size: .8rem;
+    color: var(--muted)
+}
+
+.c-member-ph {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 8px
+}
+
+.c-member-ph a,
+.c-member-ph span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: .88rem;
+    color: inherit;
+    text-decoration: none
+}
+
+.c-member-ph a:hover {
+    color: var(--maroon)
+}
+
+.c-member-ph svg {
+    color: var(--gold);
+    font-size: .8rem
+}
+
+.c-bank {
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 22px 24px;
+    background: var(--maroon-d);
+    border: 1px solid var(--gold);
+    border-radius: 16px;
+    box-shadow: 0 12px 28px rgba(58, 10, 34, .18)
+}
+
+.c-bank h3 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 14px;
+    font-size: 1rem;
+    color: var(--gold-l)
+}
+
+.c-bank-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 14px;
+    margin-bottom: 10px;
+    border: 1px solid rgba(231, 184, 78, .45);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, .05)
+}
+
+.c-bank-row small {
+    display: block;
+    font-size: .66rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--gold-l)
+}
+
+.c-bank-row strong {
+    display: block;
+    color: #fff;
+    font-size: 1.02rem;
+    letter-spacing: .04em;
+    word-break: break-all
+}
+
+.c-copy {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border: 1px solid var(--gold);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--gold-l);
+    font-family: inherit;
+    font-size: .76rem;
+    cursor: pointer;
+    transition: .25s
+}
+
+.c-copy:hover {
+    background: var(--gold);
+    color: var(--maroon-d)
+}
+
+.c-bank-thanks {
+    margin: 12px 0 0;
+    font-size: .84rem;
+    line-height: 1.6;
+    color: #fdf6ea
+}
+
+.c-sup-close {
+    margin-top: 24px;
+    text-align: center
+}
+
+.c-sup-close p {
+    margin: 0 0 6px;
+    font-size: .9rem
+}
+
+.c-sup-close strong {
+    color: var(--maroon);
+    font-size: 1.05rem
+}
+
+@media (max-width:768px) {
+    .c-com {
+        grid-template-columns: minmax(0, 1fr)
+    }
+}
+
+@media (max-width:420px) {
+    .c-bank {
+        padding: 18px 14px
+    }
+
+    .c-bank-row {
+        flex-direction: column;
+        align-items: flex-start
+    }
+}

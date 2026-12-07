@@ -17,7 +17,10 @@
 }
 
 html {
-    scroll-behavior: smooth
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    max-width: 100%;
+    overflow-x: hidden /* fallback for older iPhone / Android browsers */
 }
 
 body {
@@ -25,7 +28,37 @@ body {
     background: var(--cream);
     color: var(--ink);
     line-height: 1.7;
-    overflow-x: clip
+    max-width: 100%;
+    overflow-x: hidden /* fallback for older iPhone / Android browsers */
+}
+
+/* modern browsers: clip sideways overflow without breaking sticky elements */
+@supports (overflow: clip) {
+    html,
+    body {
+        overflow-x: clip
+    }
+}
+
+/* media can never be wider than the screen */
+img,
+video,
+svg,
+iframe,
+canvas {
+    max-width: 100%
+}
+
+/* long words (Malayalam / English / numbers) wrap instead of pushing the page wide */
+h1,
+h2,
+h3,
+h4,
+p,
+li,
+td,
+label {
+    overflow-wrap: anywhere
 }
 
 main {
@@ -186,6 +219,14 @@ p {
 
 .reveal-right {
     transform: translateX(50px)
+}
+
+/* on phones, slide up instead of sideways (sideways start positions are the usual cause of mobile horizontal scroll) */
+@media (max-width:768px) {
+    .reveal-left,
+    .reveal-right {
+        transform: translateY(30px)
+    }
 }
 
 .reveal.in {
