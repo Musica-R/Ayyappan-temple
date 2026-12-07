@@ -179,7 +179,7 @@ function Pic({ k, w = 1200, className = '', local }) {
 const ROMAN = ['I', 'II', 'III'];
 const HER_PICS = ['road', 'lake', 'temple'];
 /* your own photos for the three chapters (put them in public/images/) */
-const HER_LOCAL = ['/images/new1.webp', '/images/new2.webp', '/images/new3.webp'];
+const HER_LOCAL = ['/assets/ren.jpeg', '/images/new2.webp', '/images/new3.webp'];
 
 /* compact section heading (own component so sizes stay small) */
 function Head({ title, sub, eyebrow, light = false }) {
